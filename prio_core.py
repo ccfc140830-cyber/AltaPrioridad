@@ -10,6 +10,7 @@ import time
 import winreg
 from ctypes import wintypes
 
+VERSION = "1.2.0"   # igual a la ultima etiqueta publicada (vX.Y.Z)
 IFEO_BASE = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options"
 VALUE = "CpuPriorityClass"
 SUB = "PerfOptions"

@@ -389,7 +389,7 @@ class CloseDialog(tk.Toplevel):
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Alta Prioridad - gestor de prioridad de CPU")
+        self.title(f"Alta Prioridad {core.VERSION} - gestor de prioridad de CPU")
         self.pdata = prof.load()
         self.pdata.setdefault("panel", True)
         if self.pdata.get("close_action") not in CLOSE_NAMES:
