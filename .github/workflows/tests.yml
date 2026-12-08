@@ -1,0 +1,26 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ejecutar pruebas
+        shell: bash
+        run: |
+          fallos=0
+          for t in test_core test_profiles test_startup test_eco test_gui; do
+            echo "=== $t"
+            if ! python "$t.py" 2>&1 | tee "$t.log"; then fallos=1; fi
+            if ! grep -q "TODO OK" "$t.log"; then echo "FALLA: $t no imprimió TODO OK"; fallos=1; fi
+          done
+          exit $fallos
