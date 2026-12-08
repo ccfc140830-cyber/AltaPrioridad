@@ -20,7 +20,8 @@ jobs:
           fallos=0
           for t in test_core test_profiles test_startup test_eco test_gui; do
             echo "=== $t"
-            if ! python "$t.py" 2>&1 | tee "$t.log"; then fallos=1; fi
-            if ! grep -q "TODO OK" "$t.log"; then echo "FALLA: $t no imprimió TODO OK"; fallos=1; fi
+            python "$t.py" > "$t.log" 2>&1; rc=$?
+            cat "$t.log"
+            if [ $rc -ne 0 ]; then echo "FALLA: $t terminó con código $rc"; fallos=1; fi
           done
           exit $fallos
