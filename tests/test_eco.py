@@ -1,3 +1,4 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # raiz del repo
 """Minimizada: modo ahorro (prioridad baja, EcoQoS, sin refrescos) y el motor sigue aplicando perfiles."""
 import ctypes, os, shutil, subprocess, tempfile, time
 from ctypes import wintypes

@@ -1,3 +1,4 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # raiz del repo
 import os
 os.environ["PRIORIDAD_TEST_TASK"] = "AltaPrioridadPrueba"
 import prio_startup as st

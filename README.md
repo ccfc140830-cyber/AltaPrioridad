@@ -53,7 +53,7 @@ Prioridades (`CpuPriorityClass`): Idle=1, Normal=2, Alta=3, Tiempo real=4, Por d
 
 ```bash
 python prioridad.py          # ejecutar (pide administrador)
-python test_core.py          # pruebas contra HKCU, no toca HKLM
+python tests/test_core.py   # pruebas contra HKCU, no toca HKLM
 python -m PyInstaller --noconfirm --onefile --windowed --uac-admin --name AltaPrioridad prioridad.py
 ```
 

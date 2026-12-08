@@ -1,3 +1,4 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # raiz del repo
 import os, shutil, subprocess, tempfile, time
 import prio_core as core
 import prio_profiles as pp

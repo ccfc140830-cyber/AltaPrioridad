@@ -1,4 +1,5 @@
-﻿import os, shutil, subprocess, tempfile, time, winreg
+﻿import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # raiz del repo
+import os, shutil, subprocess, tempfile, time, winreg
 import tkinter as tk
 tmp = tempfile.mkdtemp(prefix="prio_gui_")
 os.environ["LOCALAPPDATA"] = tmp                       # no tocar perfiles.json ni respaldos reales
