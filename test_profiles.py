@@ -37,6 +37,8 @@ try:
     print("sin juego: no toca nada OK")
 
     game = start("game"); helper = start("helper")
+    # prioridad inicial: hereda la del proceso padre (en CI no siempre es Normal)
+    helper_base, rel_base = cls(helper), cls(rel)
     eng.tick([prof])
     assert cls(game) == HIGH, cls(game)
     assert cls(helper) == HIGH, "helper misma carpeta -> Alta"
@@ -57,8 +59,8 @@ try:
     eng.tick([prof])
     assert eng.active == {}
     assert cls(other) == HIGH, "otro debe volver a Alta (original)"
-    assert cls(helper) == NORM, "helper vuelve a Normal"
-    assert cls(rel) == NORM
+    assert cls(helper) == helper_base, "helper vuelve a su prioridad original"
+    assert cls(rel) == rel_base
     print("restaurar al cerrar el juego OK")
 
     # deshabilitar perfil activo restaura
